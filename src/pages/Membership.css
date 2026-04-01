@@ -1,0 +1,248 @@
+/* Pricing Cards (shared pattern from home) */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.pricing-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+  overflow: visible;
+}
+
+.pricing-card--featured {
+  background: linear-gradient(160deg, #1e1e1e 0%, #1a0505 100%);
+  border-color: rgba(232,32,26,0.5);
+  box-shadow: var(--shadow-red), var(--shadow-card);
+  transform: translateY(-8px);
+}
+
+.pricing-card--featured:hover { transform: translateY(-14px); }
+
+.pricing-card__popular {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--gradient-red);
+  color: white;
+  padding: 0.35rem 1.25rem;
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-family: var(--font-display);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  box-shadow: var(--shadow-btn);
+}
+
+.pricing-card__name {
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin-bottom: 0.35rem;
+  margin-top: 0.75rem;
+}
+
+.pricing-card__desc {
+  font-size: 0.875rem;
+  color: var(--color-grey);
+  margin-bottom: var(--space-md);
+}
+
+.pricing-card__price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+.pricing-card__amount {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 900;
+  color: var(--color-white);
+  line-height: 1;
+}
+
+.pricing-card__period { color: var(--color-grey); font-size: 1rem; }
+
+@media (max-width: 900px) {
+  .pricing-grid { grid-template-columns: 1fr; }
+  .pricing-card--featured { transform: none; }
+}
+
+/* Comparison Table */
+.comparison-table-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.comparison-table thead tr {
+  background: var(--color-black-4);
+  border-bottom: 2px solid rgba(232,32,26,0.3);
+}
+
+.comparison-table th {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 1.25rem 1.5rem;
+  text-align: center;
+  color: var(--color-white);
+  position: relative;
+}
+
+.comparison-table th.comparison-table__feature-col {
+  text-align: left;
+  width: 35%;
+  color: var(--color-grey);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.comparison-table__featured {
+  background: rgba(232,32,26,0.06);
+  border-left: 1px solid rgba(232,32,26,0.2);
+  border-right: 1px solid rgba(232,32,26,0.2);
+}
+
+.comparison-table__best {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-red-light);
+  margin-bottom: 0.35rem;
+}
+
+.comparison-table tbody tr {
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  transition: background var(--transition-fast);
+}
+
+.comparison-table tbody tr:hover { background: rgba(255,255,255,0.02); }
+
+.comparison-table td {
+  padding: 1rem 1.5rem;
+  text-align: center;
+  color: var(--color-grey-light);
+}
+
+.comparison-table__label {
+  text-align: left !important;
+  color: var(--color-white-70) !important;
+  font-weight: 500;
+}
+
+.comparison-table__cell {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.comparison-table__none { opacity: 0.35; }
+
+.comparison-table__yes {
+  color: var(--color-red-light);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.comparison-table__no {
+  color: var(--color-grey);
+}
+
+.comparison-table__cta-row td {
+  padding: 1.25rem 1.5rem;
+  background: var(--color-black-4);
+}
+
+/* Benefits */
+.benefit-card {
+  text-align: center;
+}
+
+.benefit-card__icon {
+  font-size: 2.2rem;
+  margin-bottom: var(--space-sm);
+}
+
+.benefit-card__title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+
+.benefit-card__desc {
+  font-size: 0.9rem;
+  color: var(--color-grey-light);
+  line-height: 1.6;
+}
+
+/* FAQ */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-width: 800px;
+  margin: 0 auto;
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.faq-item {
+  padding: var(--space-lg);
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  background: var(--color-black-3);
+  transition: background var(--transition-fast);
+}
+
+.faq-item:last-child { border-bottom: none; }
+
+.faq-item:hover { background: var(--color-black-4); }
+
+.faq-item__q {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.65rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.faq-item__q::before {
+  content: 'Q';
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  background: var(--gradient-red);
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 900;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.faq-item__a {
+  color: var(--color-grey-light);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  padding-left: 2.15rem;
+}

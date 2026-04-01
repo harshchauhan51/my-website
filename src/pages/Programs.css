@@ -1,0 +1,235 @@
+/* Page Hero - reused across inner pages */
+.page-hero {
+  background: linear-gradient(135deg, #0a0a0a 0%, #150303 100%);
+  border-bottom: 1px solid rgba(232,32,26,0.2);
+  padding: calc(var(--header-h) + 4rem) 0 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.page-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 70% 50%, rgba(232,32,26,0.1) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.page-hero .container { position: relative; z-index: 1; }
+
+.page-hero__title {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 900;
+  line-height: 1.08;
+  margin: 0.75rem 0 1rem;
+}
+
+.page-hero__sub {
+  font-size: 1.1rem;
+  color: var(--color-grey-light);
+  max-width: 580px;
+  line-height: 1.65;
+  margin-bottom: var(--space-lg);
+}
+
+.page-hero__ctas {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Classes */
+.classes-grid { margin-top: 0; }
+
+.class-card { height: 100%; }
+
+.class-card__header {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: var(--space-md);
+}
+
+.class-card__icon {
+  font-size: 2rem;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.class-card__title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin-top: 0.4rem;
+}
+
+.class-card__desc {
+  color: var(--color-grey-light);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  margin-bottom: var(--space-md);
+}
+
+.class-card__bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.class-card__bullets li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  color: var(--color-grey-light);
+}
+
+.check { color: var(--color-red-light); font-weight: 700; flex-shrink: 0; }
+
+/* Schedule */
+.schedule-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--space-sm);
+}
+
+.schedule-day {
+  text-align: center;
+  padding: var(--space-md) var(--space-sm);
+}
+
+.schedule-day__name {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-red-light);
+  margin-bottom: var(--space-sm);
+}
+
+.schedule-day__times {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.schedule-time {
+  display: inline-block;
+  background: var(--color-black-4);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: var(--radius-sm);
+  padding: 0.35rem 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-white-90);
+  font-family: var(--font-display);
+}
+
+@media (max-width: 900px) {
+  .schedule-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .schedule-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* Philosophy */
+.philosophy-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2xl);
+  align-items: center;
+}
+
+.philosophy__body {
+  color: var(--color-grey-light);
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-bottom: var(--space-md);
+}
+
+.philosophy__values {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: var(--space-md);
+}
+
+.philosophy__value {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.philosophy__value-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gradient-red);
+  flex-shrink: 0;
+}
+
+/* Coaches */
+.coaches-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+
+.coach-card {
+  text-align: center;
+  padding: var(--space-lg) var(--space-md);
+}
+
+.coach-card__avatar {
+  font-size: 2.8rem;
+  width: 64px;
+  height: 64px;
+  background: rgba(232,32,26,0.1);
+  border: 2px solid rgba(232,32,26,0.25);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto var(--space-sm);
+}
+
+.coach-card__name {
+  font-size: 1rem;
+  font-weight: 800;
+  margin-bottom: 0.25rem;
+}
+
+.coach-card__title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-red-light);
+  font-family: var(--font-display);
+  letter-spacing: 0.05em;
+  margin-bottom: 0.35rem;
+}
+
+.coach-card__specialty {
+  font-size: 0.82rem;
+  color: var(--color-grey);
+  margin-bottom: 0.25rem;
+}
+
+.coach-card__years {
+  font-size: 0.78rem;
+  color: var(--color-grey);
+  font-style: italic;
+}
+
+@media (max-width: 900px) {
+  .philosophy-grid { grid-template-columns: 1fr; }
+}
+
+.urgency-banner {
+  background: linear-gradient(135deg, #0e0404 0%, #1a0606 50%, #0a0a0a 100%);
+  border-top: 1px solid rgba(232,32,26,0.25);
+  border-bottom: 1px solid rgba(232,32,26,0.25);
+}
